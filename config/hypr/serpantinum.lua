@@ -36,20 +36,21 @@ local rl = { locked = true, repeating = true }
 -- SUPER+Q inteligente: os painéis do shell não são janelas, e sim "layers"
 -- (camadas sobre a tela). Se houver um painel aberto, fecha o painel;
 -- senão, fecha a janela ativa.
--- Camadas fixas do shell (barra, dock, wallpaper, bordas) não contam.
-local PERMANENT_LAYERS = {
-    ["quickshell"]       = true, -- barra
-    ["wallpaper-bg"]     = true,
-    ["qs-dock"]          = true,
-    ["qs-floating-edge"] = true,
-    ["qs-popups"]        = true, -- avisos de notificação (somem sozinhos)
-    ["qs-osd"]           = true, -- OSD de volume/brilho
+--
+-- Painéis (lançador, configurações, clipboard, calendário...) ficam no nível
+-- OVERLAY (3). Wallpaper (0), widgets da área de trabalho (1), barra e dock (2)
+-- ficam abaixo, então widgets/barras novos não confundem a detecção.
+-- No overlay, só as bordas de hover e os avisos passageiros não contam.
+local OVERLAY = 3
+local NOT_PANELS = {
+    ["qs-floating-edge"] = true, -- bordas invisíveis de hover
+    ["qs-popups"]        = true, -- avisos de notificação / OSD (somem sozinhos)
 }
 
 function serpantinum_overlay_open()
     for _, layer in ipairs(hl.get_layers()) do
         local ns = layer.namespace or ""
-        if ns:match("^qs%-") and not PERMANENT_LAYERS[ns] then
+        if layer.layer == OVERLAY and ns:match("^qs%-") and not NOT_PANELS[ns] then
             return true
         end
     end
