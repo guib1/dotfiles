@@ -7,6 +7,7 @@ Meu Arch Linux com **Hyprland** (config em Lua, 0.57+), atalhos no estilo **Omar
 - Atalhos iguais aos do Omarchy, mais **WASD como setas** com `SUPER` (bom para teclado 60%)
 - **Workspaces separadas por monitor**: cada monitor tem suas próprias 1–10, também na barra
 - `SUPER + Q` fecha o painel do Serpantinum aberto ou, se não houver, a janela ativa
+- **Bordas das janelas seguem o tema do Serpantinum** automaticamente (preset ou cores do wallpaper)
 - Nautilus com o visual do Omarchy (Adwaita escuro, leve transparência, diálogos flutuantes)
 
 ## Estrutura
@@ -19,6 +20,7 @@ config/
     workspaces.lua    # workspaces por monitor (blocos de 10 por monitor)
     apps.lua          # regras de janela (Nautilus, diálogos, TUIs flutuantes)
     serpantinum.lua   # inicia o Serpantinum e aponta as binds para os painéis dele
+    theme-borders.lua # bordas das janelas com as cores do tema do Serpantinum
   serpantinum/
     settings.json     # configurações do shell (tema, barra, dock...)
 packaging/

@@ -287,6 +287,7 @@ hl.device({
 require("bindings")
 require("apps")
 require("serpantinum")
+require("theme-borders")   -- bordas seguem o tema do Serpantinum
 
 
 --------------------------------
