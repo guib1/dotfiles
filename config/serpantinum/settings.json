@@ -14,138 +14,6 @@
         "clipExpanded": false,
         "clipState": 1
     },
-    "bar": {
-        "position": "top",
-        "width": 75,
-        "height": 38,
-        "opacity": 100,
-        "style": "fill",
-        "time": {
-            "format": "HH:mm:ss"
-        },
-        "autohide": false,
-        "autohideTimeout": 1000,
-        "modules": {
-            "left": [
-                "left",
-                "workspaces",
-                "media"
-            ],
-            "center": [
-                [
-                    "timedate",
-                    "info",
-                    "weather"
-                ]
-            ],
-            "right": [
-                "tray",
-                [
-                    "kb",
-                    "wifi",
-                    "bt",
-                    "vol",
-                    "bat"
-                ]
-            ]
-        },
-        "workspaces": {
-            "perMonitorNumbering": true,
-            "monitors": {
-                "HDMI-A-2": {
-                    "first": 1,
-                    "count": 10
-                },
-                "DP-2": {
-                    "first": 11,
-                    "count": 10
-                }
-            }
-        },
-        "menuStyle": "button",
-        "workspacesStyle": "numbers",
-        "mediaStyle": "classic",
-        "trayStyle": "default",
-        "timeStyle": "classic",
-        "weatherStyle": "default",
-        "sysmonStyle": "circle",
-        "kbStyle": "button",
-        "wifiStyle": "button",
-        "btStyle": "button",
-        "volStyle": "button",
-        "micStyle": "button",
-        "batStyle": "classic",
-        "hideEmptyWorkspaces": true,
-        "focusStyle": "prism",
-        "focusAccent": "yellow",
-        "dockAccent": "mauve",
-        "dockEnableScrolling": false,
-        "dockShowRunningIndicators": true,
-        "dockShowRunningApps": true,
-        "dockRunningScope": "auto",
-        "timeShowDate": true,
-        "visBarCount": 16,
-        "visAlignment": "bottom",
-        "sysmonStats": [
-            "cpu",
-            "ram",
-            "temp",
-            "disk"
-        ],
-        "sysmonLineThickness": 1.5
-    },
-    "theme": {
-        "fontFamily": "AdwaitaMono Nerd Font",
-        "borderRadius": 10,
-        "activePreset": "Obsidian",
-        "matugen": false,
-        "mode": "dark",
-        "elementOpacity": 100,
-        "blurBackground": false,
-        "blurStyle": "blur",
-        "christmasDecorations": false,
-        "colors": {
-            "base": "#000000",
-            "mantle": "#050505",
-            "crust": "#000000",
-            "text": "#ffffff",
-            "subtext0": "#a0a0a0",
-            "subtext1": "#c0c0c0",
-            "surface0": "#1a1a1a",
-            "surface1": "#2a2a2a",
-            "surface2": "#3a3a3a",
-            "overlay0": "#5a5a5a",
-            "overlay1": "#7a7a7a",
-            "overlay2": "#9a9a9a",
-            "blue": "#ffffff",
-            "sapphire": "#e0e0e0",
-            "peach": "#cccccc",
-            "green": "#ffffff",
-            "red": "#a0a0a0",
-            "mauve": "#d0d0d0",
-            "pink": "#e0e0e0",
-            "yellow": "#ffffff",
-            "maroon": "#808080",
-            "teal": "#c0c0c0"
-        },
-        "apps": [
-            "bat",
-            "btop",
-            "cava",
-            "claude-code",
-            "fastfetch",
-            "firefox",
-            "fuzzel",
-            "fzf",
-            "gtk",
-            "kitty",
-            "neovim",
-            "obsidian",
-            "qt",
-            "vim",
-            "vscode"
-        ]
-    },
     "idle": {
         "enabled": true,
         "actions": {
@@ -191,13 +59,6 @@
             }
         }
     },
-    "notifications": {
-        "dnd": false,
-        "position": "top right",
-        "sound": true,
-        "soundFile": "/usr/share/serpantinum/src/assets/sounds/notifications/Botanica.wav",
-        "defaultStyle": "classic"
-    },
     "display": {
         "monitors": {
             "eDP-1": {
@@ -206,17 +67,130 @@
             }
         }
     },
-    "dock": {
-        "enabled": true,
-        "position": "bottom",
-        "onTop": true,
-        "elementSize": 44,
-        "floating": false,
-        "background": true,
-        "exclusive": false,
+    "wallpaperDir": "/home/guib/Imagens/Wallpapers",
+    "wallpaperPicker": {
+        "style": "grid"
+    },
+    "wallpaperCarousel": {
+        "enabled": false
+    },
+    "lockscreen": {
+        "backgroundMode": "wallpaper"
+    },
+    "bar": {
         "autohide": false,
-        "smartAutohide": true,
         "autohideTimeout": 1000,
+        "batShowIcon": true,
+        "batShowPercent": true,
+        "batStyle": "text",
+        "btStyle": "text",
+        "centerByEdges": true,
+        "distinctPills": false,
+        "groupColors": {
+            "g_kb": "#e4ece0",
+            "g_sysmon": "#9cb86e"
+        },
+        "height": 37,
+        "hideEmptyWorkspaces": false,
+        "kbStyle": "text",
+        "mediaHideWhenIdle": true,
+        "mediaInfoMode": "author",
+        "mediaShowControls": true,
+        "mediaShowIcon": true,
+        "mediaStyle": "ambient",
+        "mediaWidth": 115,
+        "menuItems": [
+            "settings"
+        ],
+        "menuStyle": "icon",
+        "modules": {
+            "left": [
+                "left",
+                "workspaces",
+                "media"
+            ],
+            "center": [
+                [
+                    "timedate",
+                    "weather"
+                ],
+                "info",
+                "focus"
+            ],
+            "right": [
+                [
+                    "tray",
+                    "kb",
+                    "wifi",
+                    "bt",
+                    "vol",
+                    "sysmon",
+                    "bat"
+                ]
+            ]
+        },
+        "opacity": 84,
+        "position": "top",
+        "style": "fill",
+        "sysmonLineThickness": 1.5,
+        "sysmonStats": [
+            "cpu",
+            "ram",
+            "temp"
+        ],
+        "sysmonStyle": "circle",
+        "time": {
+            "format": "HH:mm"
+        },
+        "timeShowDate": true,
+        "timeStyle": "classic",
+        "trayStyle": "default",
+        "visAlignment": "center",
+        "visBarCount": 7,
+        "visContinuous": false,
+        "volStyle": "text",
+        "weatherShowIcon": true,
+        "weatherStyle": "default",
+        "width": 100,
+        "wifiStyle": "text",
+        "workspaceCount": 10,
+        "workspacesAccent": "mauve",
+        "workspacesStyle": "numbers",
+        "workspaces": {
+            "perMonitorNumbering": true,
+            "monitors": {
+                "HDMI-A-2": {
+                    "first": 1,
+                    "count": 10
+                },
+                "DP-2": {
+                    "first": 11,
+                    "count": 10
+                }
+            }
+        }
+    },
+    "dock": {
+        "autohide": false,
+        "autohideTimeout": 600,
+        "background": true,
+        "cascadeScale": false,
+        "elementSize": 46,
+        "enableScrolling": false,
+        "enabled": true,
+        "exclusive": false,
+        "floating": true,
+        "focusRunning": true,
+        "hoverScale": 100,
+        "iconsOnly": false,
+        "onTop": true,
+        "opacity": 84,
+        "overrideBoundsCorrection": false,
+        "position": "bottom",
+        "showRunningApps": false,
+        "showRunningIndicators": true,
+        "smartAutohide": true,
+        "visibleElements": 9,
         "editing": false,
         "apps": [
             {
@@ -249,33 +223,118 @@
                 "desktop_id": "spotify-launcher",
                 "icon": "spotify-launcher"
             }
-        ],
-        "overrideBoundsCorrection": false,
-        "enableScrolling": false,
-        "visibleElements": 7,
-        "scrollingElements": 7,
-        "maxVisibleElements": 7,
-        "maxElements": 7,
-        "hoverScale": 120,
-        "cascadeScale": false,
-        "iconsOnly": false,
-        "focusRunning": true,
-        "showRunningIndicators": true,
-        "showRunningApps": false,
-        "runningScope": "auto"
-    },
-    "wallpaperDir": "/home/guib/Imagens/Wallpapers",
-    "wallpaperPicker": {
-        "style": "grid"
-    },
-    "wallpaperCarousel": {
-        "enabled": false
+        ]
     },
     "launcher": {
-        "position": "top",
-        "appLayout": "list"
+        "appLayout": "grid",
+        "gridColumns": 7,
+        "gridRows": 5,
+        "itemCount": 6,
+        "position": "center",
+        "smartRanking": true,
+        "width": 560
     },
-    "lockscreen": {
-        "backgroundMode": "follow"
-    }
+    "notifications": {
+        "batteryStyle": "classic",
+        "defaultStyle": "material",
+        "horizontalPosition": 98,
+        "position": "top right",
+        "screenshotStyle": "material",
+        "showEmptyGraphic": true,
+        "updateStyle": "material",
+        "verticalPosition": 6,
+        "weatherStyle": "material",
+        "soundFile": "/usr/share/serpantinum/src/assets/sounds/notifications/Botanica.wav",
+        "dnd": false,
+        "sound": true
+    },
+    "osd": {
+        "attachToBar": false,
+        "horizontalPosition": 98,
+        "orientation": "horizontal",
+        "showAirplane": true,
+        "showCapsLock": true,
+        "showKeyboardLayout": false,
+        "showNumLock": true,
+        "verticalPosition": 6
+    },
+    "theme": {
+        "blurBackground": true,
+        "blurStyle": "blur",
+        "borderRadius": 16,
+        "christmasDecorations": false,
+        "colors": {
+            "base": "#141619",
+            "blue": "#8fa3b8",
+            "crust": "#08090a",
+            "green": "#9bbd9e",
+            "mantle": "#0e0f11",
+            "maroon": "#bf6b63",
+            "mauve": "#b0a8b8",
+            "overlay0": "#636c7a",
+            "overlay1": "#7c8799",
+            "overlay2": "#96a2b8",
+            "peach": "#a2b5cd",
+            "pink": "#d4b2bd",
+            "red": "#d98880",
+            "sapphire": "#73889c",
+            "subtext0": "#b3b9c2",
+            "subtext1": "#cfd4db",
+            "surface0": "#22262b",
+            "surface1": "#32373e",
+            "surface2": "#434a54",
+            "teal": "#8cb3b0",
+            "text": "#f0f2f5",
+            "yellow": "#d9cb9e"
+        },
+        "elementOpacity": 84,
+        "fontFamily": "AdwaitaMono Nerd Font",
+        "matugen": true,
+        "mode": "dark",
+        "apps": [
+            "bat",
+            "btop",
+            "cava",
+            "claude-code",
+            "fastfetch",
+            "firefox",
+            "fuzzel",
+            "fzf",
+            "gtk",
+            "kitty",
+            "neovim",
+            "obsidian",
+            "qt",
+            "vim",
+            "vscode"
+        ],
+        "activePreset": "Matugen"
+    },
+    "wallpaperTransition": {
+        "effects": {
+            "circle": {
+                "duration": 1600,
+                "origin": "random"
+            },
+            "fade": {
+                "duration": 1000
+            },
+            "paint": {
+                "duration": 2400
+            },
+            "swipe": {
+                "direction": "random",
+                "duration": 1600
+            },
+            "wipe": {
+                "duration": 1600,
+                "orientation": "random"
+            }
+        },
+        "mode": "custom",
+        "pool": [
+            "paint"
+        ]
+    },
+    "wallpaperSearchProvider": "ddg"
 }
