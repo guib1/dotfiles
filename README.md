@@ -82,7 +82,8 @@ Arquivos existentes em `~/.config` são movidos para `*.backup-<data>` antes de 
 |---|---|
 | `SUPER + Q` | Fechar painel ou janela |
 | `SUPER + WASD` / setas | Mover foco |
-| `SUPER + SHIFT + WASD` | Trocar janela de lugar |
+| `SUPER + SHIFT + WASD` | Trocar janela de lugar (mosaico) ou mover (flutuante) |
+| `SUPER + arrastar` (esq. / dir.) | Mover / redimensionar janela com o mouse |
 | `SUPER + SHIFT + CTRL + WASD` | Mandar janela para outro monitor |
 | `SUPER + 1..0` | Workspace do monitor focado |
 | `SUPER + SHIFT + 1..0` | Mover janela para workspace |

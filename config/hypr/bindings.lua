@@ -143,7 +143,18 @@ arrows("SUPER + SHIFT + ALT", "Move workspace to monitor", function(d) return hl
 arrows("SUPER + SHIFT + CTRL", "Move window to monitor", function(d) return ws.move_window_to_monitor(mon[d]) end)
 
 -- Trocar janela de lugar
-arrows("SUPER + SHIFT", "Swap window", function(d) return hl.dsp.window.swap({ direction = d }) end)
+-- No mosaico troca a janela de lugar; se a janela estiver flutuando, move 50px
+local floatStep = { left = { -50, 0 }, right = { 50, 0 }, up = { 0, -50 }, down = { 0, 50 } }
+arrows("SUPER + SHIFT", "Swap / move window", function(d)
+    return function()
+        local w = hl.get_active_window()
+        if w and w.floating then
+            hl.dispatch(hl.dsp.window.move({ x = floatStep[d][1], y = floatStep[d][2], relative = true }))
+        else
+            hl.dispatch(hl.dsp.window.swap({ direction = d }))
+        end
+    end
+end)
 
 -- ALT+TAB entre janelas do workspace
 bind("ALT + TAB", "Focus on next window", function()
