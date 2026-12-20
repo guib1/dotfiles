@@ -33,6 +33,38 @@ end
 local l  = { locked = true }
 local rl = { locked = true, repeating = true }
 
+-- SUPER+Q inteligente: os painéis do shell não são janelas, e sim "layers"
+-- (camadas sobre a tela). Se houver um painel aberto, fecha o painel;
+-- senão, fecha a janela ativa.
+-- Camadas fixas do shell (barra, dock, wallpaper, bordas) não contam.
+local PERMANENT_LAYERS = {
+    ["quickshell"]       = true, -- barra
+    ["wallpaper-bg"]     = true,
+    ["qs-dock"]          = true,
+    ["qs-floating-edge"] = true,
+    ["qs-popups"]        = true, -- avisos de notificação (somem sozinhos)
+    ["qs-osd"]           = true, -- OSD de volume/brilho
+}
+
+function serpantinum_overlay_open()
+    for _, layer in ipairs(hl.get_layers()) do
+        local ns = layer.namespace or ""
+        if ns:match("^qs%-") and not PERMANENT_LAYERS[ns] then
+            return true
+        end
+    end
+    return false
+end
+
+hl.unbind("SUPER + Q")
+hl.bind("SUPER + Q", function()
+    if serpantinum_overlay_open() then
+        hl.dispatch(hl.dsp.exec_cmd(S .. "msg close"))
+    else
+        hl.dispatch(hl.dsp.window.close())
+    end
+end, { description = "Close panel or window" })
+
 -- Menus / painéis (mesmas teclas do Omarchy)
 rebind("SUPER + SPACE",                "Launch apps",          S .. "msg toggle launcher")
 rebind("SUPER + ALT + SPACE",          "Serpantinum settings", S .. "settings toggle")
