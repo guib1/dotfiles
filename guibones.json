@@ -1,0 +1,634 @@
+{
+  "name": "guibones",
+  "created": 1797754131526,
+  "palette": {
+    "base": "#141619",
+    "mantle": "#0e0f11",
+    "crust": "#08090a",
+    "surface0": "#22262b",
+    "surface1": "#32373e",
+    "surface2": "#434a54",
+    "overlay0": "#636c7a",
+    "overlay1": "#7c8799",
+    "overlay2": "#96a2b8",
+    "text": "#f0f2f5",
+    "subtext0": "#b3b9c2",
+    "subtext1": "#cfd4db",
+    "blue": "#8fa3b8",
+    "sapphire": "#73889c",
+    "teal": "#8cb3b0",
+    "green": "#9bbd9e",
+    "yellow": "#d9cb9e",
+    "peach": "#a2b5cd",
+    "maroon": "#bf6b63",
+    "red": "#d98880",
+    "pink": "#d4b2bd",
+    "mauve": "#b0a8b8"
+  },
+  "settings": {
+    "general": {
+      "language": "pt",
+      "muteSfx": false,
+      "autoUpdate": true,
+      "weatherInterval": 30,
+      "weatherUnit": "metric",
+      "dailyPing": false,
+      "sfxVolume": 23
+    },
+    "syspanel": {
+      "clipExpandProgress": 0,
+      "clipExpanded": false,
+      "clipState": 1
+    },
+    "idle": {
+      "enabled": true,
+      "actions": {
+        "dim": {
+          "id": "dim",
+          "timeout": 150,
+          "enabled": true,
+          "respectInhibitors": true,
+          "mprisInhibit": true,
+          "command": "",
+          "resumeCommand": "",
+          "isCustom": false
+        },
+        "dpms": {
+          "id": "dpms",
+          "timeout": 450,
+          "enabled": true,
+          "respectInhibitors": true,
+          "mprisInhibit": true,
+          "command": "",
+          "resumeCommand": "",
+          "isCustom": false
+        },
+        "lock": {
+          "id": "lock",
+          "timeout": 300,
+          "enabled": true,
+          "respectInhibitors": true,
+          "mprisInhibit": true,
+          "command": "",
+          "resumeCommand": "",
+          "isCustom": false
+        },
+        "suspend": {
+          "id": "suspend",
+          "timeout": 600,
+          "enabled": true,
+          "respectInhibitors": true,
+          "mprisInhibit": true,
+          "command": "",
+          "resumeCommand": "",
+          "isCustom": false
+        }
+      }
+    },
+    "display": {
+      "monitors": {
+        "eDP-1": {
+          "enabled": false,
+          "scale": 1
+        }
+      }
+    },
+    "wallpaperPicker": {
+      "style": "grid"
+    },
+    "wallpaperCarousel": {
+      "enabled": false
+    },
+    "lockscreen": {
+      "backgroundMode": "wallpaper"
+    },
+    "bar": {
+      "autohide": false,
+      "autohideTimeout": 1000,
+      "batShowIcon": true,
+      "batShowPercent": true,
+      "batStyle": "text",
+      "btStyle": "text",
+      "centerByEdges": true,
+      "distinctPills": false,
+      "groupColors": {
+        "g_kb": "#e4ece0",
+        "g_sysmon": "#9cb86e"
+      },
+      "height": 37,
+      "hideEmptyWorkspaces": false,
+      "kbStyle": "text",
+      "mediaHideWhenIdle": true,
+      "mediaInfoMode": "author",
+      "mediaShowControls": true,
+      "mediaShowIcon": true,
+      "mediaStyle": "ambient",
+      "mediaWidth": 115,
+      "menuItems": [
+        "settings"
+      ],
+      "menuStyle": "icon",
+      "modules": {
+        "left": [
+          "left",
+          "workspaces",
+          "media"
+        ],
+        "center": [
+          [
+            "timedate",
+            "weather"
+          ],
+          "info",
+          "focus"
+        ],
+        "right": [
+          [
+            "tray",
+            "kb",
+            "wifi",
+            "bt",
+            "vol",
+            "sysmon",
+            "bat"
+          ]
+        ]
+      },
+      "opacity": 84,
+      "position": "top",
+      "style": "fill",
+      "sysmonLineThickness": 1.5,
+      "sysmonStats": [
+        "cpu",
+        "ram",
+        "temp"
+      ],
+      "sysmonStyle": "circle",
+      "time": {
+        "format": "HH:mm"
+      },
+      "timeShowDate": true,
+      "timeStyle": "classic",
+      "trayStyle": "default",
+      "visAlignment": "center",
+      "visBarCount": 7,
+      "visContinuous": false,
+      "volStyle": "text",
+      "weatherShowIcon": true,
+      "weatherStyle": "default",
+      "width": 100,
+      "wifiStyle": "text",
+      "workspaceCount": 10,
+      "workspacesAccent": "mauve",
+      "workspacesStyle": "numbers",
+      "workspaces": {
+        "perMonitorNumbering": true,
+        "monitors": {
+          "HDMI-A-2": {
+            "first": 1,
+            "count": 10
+          },
+          "DP-2": {
+            "first": 11,
+            "count": 10
+          }
+        }
+      }
+    },
+    "dock": {
+      "autohide": false,
+      "autohideTimeout": 600,
+      "background": true,
+      "cascadeScale": false,
+      "elementSize": 46,
+      "enableScrolling": false,
+      "enabled": true,
+      "exclusive": false,
+      "floating": true,
+      "focusRunning": true,
+      "hoverScale": 100,
+      "iconsOnly": false,
+      "onTop": true,
+      "opacity": 84,
+      "overrideBoundsCorrection": false,
+      "position": "bottom",
+      "showRunningApps": false,
+      "showRunningIndicators": true,
+      "smartAutohide": true,
+      "visibleElements": 9,
+      "editing": false,
+      "apps": [
+        {
+          "name": "Steam",
+          "comment": "Aplicativo para jogar e gerenciar jogos no Steam",
+          "desktop_id": "steam",
+          "icon": "steam"
+        },
+        {
+          "name": "Firefox",
+          "comment": "Navegador rápido e privativo",
+          "desktop_id": "firefox",
+          "icon": "firefox"
+        },
+        {
+          "name": "Obsidian",
+          "comment": "Obsidian",
+          "desktop_id": "obsidian",
+          "icon": "obsidian"
+        },
+        {
+          "name": "Discord",
+          "comment": "All-in-one voice and text chat for gamers that's free, secure, and works on both your desktop and phone.",
+          "desktop_id": "discord",
+          "icon": "discord"
+        },
+        {
+          "name": "Spotify (Launcher)",
+          "comment": "",
+          "desktop_id": "spotify-launcher",
+          "icon": "spotify-launcher"
+        }
+      ]
+    },
+    "launcher": {
+      "appLayout": "grid",
+      "gridColumns": 7,
+      "gridRows": 5,
+      "itemCount": 6,
+      "position": "center",
+      "smartRanking": true,
+      "width": 560
+    },
+    "notifications": {
+      "batteryStyle": "classic",
+      "defaultStyle": "material",
+      "horizontalPosition": 98,
+      "position": "top right",
+      "screenshotStyle": "material",
+      "showEmptyGraphic": true,
+      "updateStyle": "material",
+      "verticalPosition": 6,
+      "weatherStyle": "material",
+      "dnd": false,
+      "sound": true
+    },
+    "osd": {
+      "attachToBar": false,
+      "horizontalPosition": 98,
+      "orientation": "horizontal",
+      "showAirplane": true,
+      "showCapsLock": true,
+      "showKeyboardLayout": false,
+      "showNumLock": true,
+      "verticalPosition": 6
+    },
+    "theme": {
+      "blurBackground": true,
+      "blurStyle": "blur",
+      "borderRadius": 16,
+      "christmasDecorations": false,
+      "colors": {
+        "base": "#141619",
+        "blue": "#8fa3b8",
+        "crust": "#08090a",
+        "green": "#9bbd9e",
+        "mantle": "#0e0f11",
+        "maroon": "#bf6b63",
+        "mauve": "#b0a8b8",
+        "overlay0": "#636c7a",
+        "overlay1": "#7c8799",
+        "overlay2": "#96a2b8",
+        "peach": "#a2b5cd",
+        "pink": "#d4b2bd",
+        "red": "#d98880",
+        "sapphire": "#73889c",
+        "subtext0": "#b3b9c2",
+        "subtext1": "#cfd4db",
+        "surface0": "#22262b",
+        "surface1": "#32373e",
+        "surface2": "#434a54",
+        "teal": "#8cb3b0",
+        "text": "#f0f2f5",
+        "yellow": "#d9cb9e"
+      },
+      "elementOpacity": 84,
+      "fontFamily": "AdwaitaMono Nerd Font",
+      "matugen": false,
+      "mode": "dark",
+      "apps": [
+        "bat",
+        "btop",
+        "cava",
+        "claude-code",
+        "fastfetch",
+        "firefox",
+        "fuzzel",
+        "fzf",
+        "gtk",
+        "kitty",
+        "neovim",
+        "obsidian",
+        "qt",
+        "vim",
+        "vscode"
+      ],
+      "activePreset": "Titanium"
+    },
+    "wallpaperTransition": {
+      "effects": {
+        "circle": {
+          "duration": 1600,
+          "origin": "random"
+        },
+        "fade": {
+          "duration": 1000
+        },
+        "paint": {
+          "duration": 2400
+        },
+        "swipe": {
+          "direction": "random",
+          "duration": 1600
+        },
+        "wipe": {
+          "duration": 1600,
+          "orientation": "random"
+        }
+      },
+      "mode": "custom",
+      "pool": [
+        "paint"
+      ]
+    }
+  },
+  "lockscreen": {
+    "version": 3,
+    "ref": {
+      "w": 1920,
+      "h": 1080
+    },
+    "panel": {
+      "x": -1,
+      "y": 730.4,
+      "w": 360,
+      "h": 292,
+      "opacity": 0
+    },
+    "screen": [
+      {
+        "ih": 264,
+        "iid": "i_macos_clock",
+        "iimage": "",
+        "iopacity": 0.96,
+        "irotation": 0,
+        "itype": "clock",
+        "ivariant": "lockscreen",
+        "iw": 672,
+        "ix": 624,
+        "iy": 77
+      }
+    ],
+    "items": [
+      {
+        "ih": 78,
+        "iid": "i_macos_avatar",
+        "iimage": "",
+        "iopacity": 1,
+        "irotation": 0,
+        "itype": "avatar",
+        "ivariant": "round",
+        "iw": 78,
+        "ix": 141,
+        "iy": 12
+      },
+      {
+        "ih": 34,
+        "iid": "i_macos_user",
+        "iimage": "",
+        "iopacity": 1,
+        "irotation": 0,
+        "itype": "user",
+        "ivariant": "plain",
+        "iw": 260,
+        "ix": 50,
+        "iy": 98
+      },
+      {
+        "ih": 40,
+        "iid": "i_macos_password",
+        "iimage": "",
+        "iopacity": 1,
+        "irotation": 0,
+        "itype": "password",
+        "ivariant": "glass",
+        "iw": 260,
+        "ix": 50,
+        "iy": 138
+      },
+      {
+        "ih": 48,
+        "iid": "i_macos_fp",
+        "iimage": "",
+        "iopacity": 0.9,
+        "irotation": 0,
+        "itype": "fingerprint",
+        "ivariant": "ring",
+        "iw": 48,
+        "ix": 156,
+        "iy": 190,
+        "showText": false
+      },
+      {
+        "ih": 28,
+        "iid": "i_macos_kb",
+        "iimage": "",
+        "iopacity": 0.85,
+        "irotation": 0,
+        "itype": "keyboard",
+        "ivariant": "text",
+        "iw": 64,
+        "ix": 112,
+        "iy": 252
+      },
+      {
+        "ih": 28,
+        "iid": "i_macos_bat",
+        "iimage": "",
+        "iopacity": 0.85,
+        "irotation": 0,
+        "itype": "battery",
+        "ivariant": "text",
+        "iw": 76,
+        "ix": 184,
+        "iy": 252
+      }
+    ]
+  },
+  "snapshot": {
+    "screen": "HDMI-A-2",
+    "width": 1920,
+    "height": 1080,
+    "dock": {
+      "file": "guibones_dock.png",
+      "x": 0,
+      "y": 970,
+      "w": 1920,
+      "h": 110
+    },
+    "bar": {
+      "file": "guibones_bar.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 49
+    },
+    "widgets": {
+      "file": "guibones_widgets.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+    },
+    "lockscreen": {
+      "file": "guibones_lockscreen.png"
+    },
+    "lockpanel": {
+      "file": "guibones_lockpanel.png"
+    }
+  },
+  "widgets": {
+    "DP-2": [],
+    "HDMI-A-2": [
+      {
+        "type": "disk",
+        "wType": "disk",
+        "wVariant": "default",
+        "wX": 772,
+        "wY": 735,
+        "wWidth": 168,
+        "wHeight": 156,
+        "wOpacity": 0.625395275297618,
+        "wRotation": 0,
+        "wImagePath": "",
+        "imagePath": "",
+        "wId": "w_1797753578909_0_779",
+        "stretchWidth": false,
+        "stretchHeight": false
+      },
+      {
+        "type": "temp",
+        "wType": "temp",
+        "wVariant": "default",
+        "wX": 575,
+        "wY": 735,
+        "wWidth": 173,
+        "wHeight": 156,
+        "wOpacity": 0.6406296502976186,
+        "wRotation": 0,
+        "wImagePath": "",
+        "imagePath": "",
+        "wId": "w_1797753578909_1_976",
+        "stretchWidth": false,
+        "stretchHeight": false
+      },
+      {
+        "type": "ram",
+        "wType": "ram",
+        "wVariant": "default",
+        "wX": 772,
+        "wY": 561,
+        "wWidth": 168,
+        "wHeight": 156,
+        "wOpacity": 0.6323707217261894,
+        "wRotation": 0,
+        "wImagePath": "",
+        "imagePath": "",
+        "wId": "w_1797753578909_2_481",
+        "stretchWidth": false,
+        "stretchHeight": false
+      },
+      {
+        "type": "cpu",
+        "wType": "cpu",
+        "wVariant": "default",
+        "wX": 575,
+        "wY": 561,
+        "wWidth": 173,
+        "wHeight": 156,
+        "wOpacity": 0.5848539806547617,
+        "wRotation": 0,
+        "wImagePath": "",
+        "imagePath": "",
+        "wId": "w_1797753578909_3_331",
+        "stretchWidth": false,
+        "stretchHeight": false
+      },
+      {
+        "type": "music",
+        "wType": "music",
+        "wVariant": "cover",
+        "wX": 965,
+        "wY": 561,
+        "wWidth": 369,
+        "wHeight": 331,
+        "wOpacity": 0.6330403645833306,
+        "wRotation": 0,
+        "wImagePath": "",
+        "imagePath": "",
+        "wId": "w_1797753578909_4_158",
+        "stretchWidth": false,
+        "stretchHeight": false
+      },
+      {
+        "type": "time",
+        "wType": "time",
+        "wVariant": "stretched",
+        "wX": 575,
+        "wY": 142,
+        "wWidth": 759,
+        "wHeight": 353,
+        "wOpacity": 0.71005859375,
+        "wRotation": 0,
+        "wImagePath": "",
+        "imagePath": "",
+        "wId": "w_1797753578909_5_683",
+        "stretchWidth": false,
+        "stretchHeight": false
+      },
+      {
+        "hideText": true,
+        "lyricsLines": 4,
+        "type": "music",
+        "wType": "music",
+        "wVariant": "simpleLyrics",
+        "wX": 0,
+        "wY": 315,
+        "wWidth": 381,
+        "wHeight": 443,
+        "wOpacity": 1,
+        "wRotation": 0,
+        "wImagePath": "",
+        "imagePath": "",
+        "wId": "w_1797753578909_6_521",
+        "stretchWidth": false,
+        "stretchHeight": false
+      },
+      {
+        "type": "visualizer",
+        "wType": "visualizer",
+        "wVariant": "bars",
+        "wX": 1739,
+        "wY": 17,
+        "wWidth": 1063,
+        "wHeight": 181,
+        "wOpacity": 0.6232645089285711,
+        "wRotation": 270,
+        "wImagePath": "",
+        "imagePath": "",
+        "wId": "w_1797753578909_7_183",
+        "stretchWidth": false,
+        "stretchHeight": false
+      }
+    ]
+  }
+}
