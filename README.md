@@ -8,6 +8,8 @@ Meu Arch Linux com **Hyprland** (config em Lua, 0.57+), atalhos no estilo **Omar
 - **Workspaces separadas por monitor**: cada monitor tem suas próprias 1–10, também na barra
 - `SUPER + Q` fecha o painel do Serpantinum aberto ou, se não houver, a janela ativa
 - **Bordas das janelas seguem o tema do Serpantinum** automaticamente (preset ou cores do wallpaper)
+- **Modo jogo automático**: ao abrir um jogo (CS2, jogos da Steam, gamescope), desliga animações/blur/sombras do Hyprland e deixa o Serpantinum mais leve; restaura tudo ao fechar
+- Tearing nos jogos (menos input lag) e mouse sem aceleração
 - Nautilus com o visual do Omarchy (Adwaita escuro, leve transparência, diálogos flutuantes)
 
 ## Estrutura
@@ -21,10 +23,15 @@ config/
     apps.lua          # regras de janela (Nautilus, diálogos, TUIs flutuantes)
     serpantinum.lua   # inicia o Serpantinum e aponta as binds para os painéis dele
     theme-borders.lua # bordas das janelas com as cores do tema do Serpantinum
+    games.lua         # tearing, regras de jogos e modo jogo automático
+    scripts/
+      gamemode-serpantinum.sh  # parte do modo jogo que mexe no Serpantinum
   serpantinum/
     settings.json     # configurações do shell (tema, barra, dock...)
 packaging/
   serpantinum/        # PKGBUILD do Serpantinum (release oficial, sem conflito com Nautilus)
+system/
+  setup-swap.sh       # 8 GB zram + 8 GB arquivo de swap (sudo)
 install.sh            # cria os symlinks em ~/.config e aplica o tema GTK
 ```
 
@@ -116,6 +123,25 @@ serpantinum --help                          # qualquer comando aceita --help
 ```
 
 Ou pela interface: `SUPER + ALT + SPACE`. Tudo é salvo em `config/serpantinum/settings.json`.
+
+## Modo jogo
+
+Liga sozinho quando abre um jogo e desliga quando o último fecha. Enquanto ligado:
+
+- Hyprland: sem animações, blur e sombras
+- Serpantinum: "não perturbe" (popups por cima do jogo impedem o tearing), dock escondido, blur desligado, wallpaper em vídeo pausado
+
+Manual: `hyprctl eval 'gamemode_set(true)'` / `gamemode_set(false)` · estado: `~/.config/hypr/scripts/gamemode-serpantinum.sh status`
+
+Para reconhecer outro jogo, adicione a classe dele (veja `hyprctl clients`) em `GAMES` e `is_game()` no `hypr/games.lua`.
+
+## Swap
+
+```sh
+sudo ~/dotfiles/system/setup-swap.sh
+```
+
+8 GB de zram (vale após reiniciar) + 8 GB de arquivo no SSD (vale na hora) + ajustes do kernel recomendados pelo Arch Wiki.
 
 ## Privacidade
 
