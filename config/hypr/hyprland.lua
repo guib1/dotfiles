@@ -65,13 +65,8 @@ local menu        = "hyprlauncher"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
-hl.on("hyprland.start", function ()
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("mako")
-    hl.exec_cmd("hypridle")
-    hl.exec_cmd("wl-paste --type text --watch cliphist store")
-    hl.exec_cmd("wl-paste --type image --watch cliphist store")
-end)
+-- Barra, notificações, idle e clipboard ficam com o Serpantinum (ver serpantinum.lua).
+-- Para voltar ao setup Waybar + mako, use o branch "main" do ~/dotfiles.
 
 
 -------------------------------
@@ -291,6 +286,7 @@ hl.device({
 -- Binds no estilo Omarchy -> ver bindings.lua
 require("bindings")
 require("apps")
+require("serpantinum")
 
 
 --------------------------------
