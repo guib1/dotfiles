@@ -64,6 +64,14 @@
             "eDP-1": {
                 "enabled": false,
                 "scale": 1
+            },
+            "HDMI-A-2": {
+                "enabled": false,
+                "scale": 1
+            },
+            "DP-2": {
+                "enabled": false,
+                "scale": 1
             }
         }
     },
@@ -75,7 +83,8 @@
         "enabled": false
     },
     "lockscreen": {
-        "backgroundMode": "wallpaper"
+        "backgroundMode": "wallpaper",
+        "wallpaperBlur": 48
     },
     "bar": {
         "autohide": false,
@@ -175,14 +184,14 @@
         "autohideTimeout": 600,
         "background": true,
         "cascadeScale": false,
-        "elementSize": 46,
+        "elementSize": 40,
         "enableScrolling": false,
         "enabled": true,
         "exclusive": false,
         "floating": true,
         "focusRunning": true,
         "hoverScale": 100,
-        "iconsOnly": false,
+        "iconsOnly": true,
         "onTop": true,
         "opacity": 84,
         "overrideBoundsCorrection": false,
