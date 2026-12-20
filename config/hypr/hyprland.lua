@@ -65,8 +65,8 @@ local menu        = "hyprlauncher"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
--- Barra, notificações, idle e clipboard ficam com o Serpantinum (ver serpantinum.lua).
--- Para voltar ao setup Waybar + mako, use o branch "main" do ~/dotfiles.
+-- Barra, notificações, idle, lock e clipboard ficam com o Serpantinum,
+-- iniciado em serpantinum.lua (carregado no fim deste arquivo).
 
 
 -------------------------------

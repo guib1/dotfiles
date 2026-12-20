@@ -1,0 +1,96 @@
+pkgname=serpantinum
+pkgver=2.7.4
+pkgrel=1
+pkgdesc='A shell for Wayland compositors built on Quickshell'
+arch=('x86_64')
+url='https://github.com/ilyamiro/serpantinum'
+license=('AGPL-3.0-only')
+depends=(
+    'kitty' 'zbar' 'tesseract' 'tesseract-data-eng'
+    'wl-clipboard' 'qt6-multimedia'
+    'jq' 'ddcutil'
+    'bluez' 'networkmanager' 'matugen'
+    'pipewire' 'wireplumber' 'pipewire-pulse' 'pipewire-alsa' 'libpulse' 'python'
+    'imagemagick' 'file'
+    'ffmpeg' 'fastfetch' 'quickshell'
+    'grim' 'playerctl' 'satty' 'xdg-desktop-portal-gtk' 'power-profiles-daemon'
+    'qt6-wayland' 'qt6ct' 'adwaita-icon-theme' 'gpu-screen-recorder'
+    'wf-recorder' 'adw-gtk-theme'
+    'ttf-iosevka-nerd' 'pambase' 'curl' 'pciutils'
+)
+optdepends=(
+    'hyprland: Hyprland compositor'
+    'niri: Niri compositor'
+    'sway: Sway compositor'
+    'mangowm: Mango compositor'
+    'umbriel: Umbriel compositor'
+    'sddm: Login screen theme'
+    'qt6-declarative: Login screen theme'
+    'qt6-svg: Login screen theme'
+)
+conflicts=('quickshell-git')
+backup=('etc/pam.d/serpantinum')
+install=serpantinum.install
+_skiver=0.7.12
+_audiover=0.4.2
+_gammaver=0.7.1
+_corever=0.12.0
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        "ski-$_skiver-x86_64-linux.tar.gz::https://github.com/ilyamiro/Ski/releases/download/v$_skiver/ski-$_skiver-x86_64-linux.tar.gz"
+        "serpantinum-audio-$_audiover-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-audio/releases/download/v$_audiover/serpantinum-audio-$_audiover-x86_64-linux.tar.gz"
+        "serpantinum-gamma-$_gammaver-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-gamma/releases/download/v$_gammaver/serpantinum-gamma-$_gammaver-x86_64-linux.tar.gz"
+        "serpantinum-core-$_corever-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-core/releases/download/v$_corever/serpantinum-core-$_corever-x86_64-linux.tar.gz")
+sha256sums=('11068dd94acc2afa1283d55497349e3eb8f09186c8c4fcaaa585fc673332f1dd'
+            'a205d860b7996e75efeb2dd2a8760af5c263468001e802081ab71488c89b86f1'
+            'f7088df94572338631697394c255360ac0e2b3254e984011c0627334ccc9bbd1'
+            '55e52fcb891f26c33795d7c84a8f8cb3a609f78a2682fc0ccbc0c1d6ca6baf7f'
+            'a9e4824c72742fef992517d269eff292c9d26f1e7f9f45dee49203b3a9985d3a')
+
+package() {
+    cd "$pkgname-$pkgver"
+
+    local share="$pkgdir/usr/share/serpantinum"
+
+    install -d "$share"
+    cp -a bin src config compositors "$share/"
+    install -Dm644 version.txt "$share/version.txt"
+    printf 'pacman\n' | install -Dm644 /dev/stdin "$share/package-managed"
+
+    chmod 755 "$share"/bin/*
+    find "$share/src" -type f \( -name '*.sh' -o -name '*.py' \) -exec chmod 755 {} +
+
+    install -d "$pkgdir/usr/bin"
+    ln -s ../share/serpantinum/bin/serpantinum "$pkgdir/usr/bin/serpantinum"
+    ln -s ../share/serpantinum/bin/serpantinumd "$pkgdir/usr/bin/serpantinumd"
+
+    install -d "$pkgdir/usr/share/sddm/themes"
+    mv "$share/config/sddm/themes/material-you" "$pkgdir/usr/share/sddm/themes/material-you"
+    rmdir -p --ignore-fail-on-non-empty "$share/config/sddm/themes"
+    chmod -R u=rwX,go=rX "$pkgdir/usr/share/sddm/themes/material-you"
+
+    install -Dm644 /dev/stdin "$pkgdir/etc/pam.d/serpantinum" <<'EOF'
+-auth       sufficient   pam_fprintd.so
+auth        include      system-auth
+account     include      system-auth
+EOF
+
+    cp -a "$srcdir/usr/." "$pkgdir/usr/"
+    # Mantém o Nautilus como FileManager1 do sistema (evita conflito com o pacote nautilus)
+    rm -f "$pkgdir/usr/share/dbus-1/services/org.freedesktop.FileManager1.service"
+
+    install -Dm644 /dev/stdin "$pkgdir/etc/xdg/xdg-desktop-portal/portals.conf" <<'EOF'
+[preferred]
+org.freedesktop.impl.portal.FileChooser=ski
+EOF
+
+    install -Dm644 /dev/stdin "$pkgdir/etc/xdg/mimeapps.list" <<'EOF'
+[Default Applications]
+inode/directory=ski.desktop
+EOF
+
+    install -Dm644 /dev/stdin "$pkgdir/usr/lib/environment.d/50-serpantinum-portal.conf" <<'EOF'
+GTK_USE_PORTAL=1
+EOF
+
+    install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"
+}

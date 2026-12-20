@@ -274,5 +274,8 @@
     "launcher": {
         "position": "top",
         "appLayout": "list"
+    },
+    "lockscreen": {
+        "backgroundMode": "custom"
     }
 }

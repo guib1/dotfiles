@@ -4,6 +4,11 @@
 --                      default/hypr/bindings/{tiling-v2,utilities,media,clipboard}.conf
 --  Os scripts "omarchy-*" foram substituídos por equivalentes
 --  usando os programas instalados neste sistema.
+--
+--  ATENÇÃO: binds de menus, notificações, lock, screenshot e volume
+--  são substituídas pelos painéis do Serpantinum em serpantinum.lua
+--  (carregado depois deste arquivo). As versões daqui (fuzzel, mako...)
+--  servem de fallback caso o serpantinum.lua seja removido.
 -- ================================================================
 
 local terminal = "kitty"

@@ -41,6 +41,13 @@ if command -v gsettings >/dev/null && [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; 
     echo "gtk     tema escuro aplicado"
 fi
 
+# Serpantinum (shell): instalado via pacote em packaging/serpantinum
+if ! command -v serpantinum >/dev/null; then
+    echo
+    echo "AVISO   Serpantinum não está instalado. Para instalar:"
+    echo "          cd $DOTFILES/packaging/serpantinum && makepkg -si"
+fi
+
 # Recarrega o Hyprland se estiver rodando
 if command -v hyprctl >/dev/null && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
     hyprctl reload >/dev/null && echo "hypr    recarregado"
