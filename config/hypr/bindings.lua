@@ -233,13 +233,13 @@ end)
 -- Notificações (mako)
 bind("SUPER + COMMA",               "Dismiss last notification",      exec("makoctl dismiss"))
 bind("SUPER + SHIFT + COMMA",       "Dismiss all notifications",      exec("makoctl dismiss --all"))
-bind("SUPER + CTRL + COMMA",        "Toggle silencing notifications", exec("makoctl mode -t do-not-disturb"))
+bind("SUPER + CTRL + COMMA",        "Toggle silencing notifications", exec("makoctl mode -t do-not-disturb; pkill -RTMIN+10 waybar"))
 bind("SUPER + ALT + COMMA",         "Invoke last notification",       exec("makoctl invoke"))
 bind("SUPER + SHIFT + ALT + COMMA", "Restore last notification",      exec("makoctl restore"))
 
 -- Toggles
 bind("SUPER + CTRL + I", "Toggle locking on idle",
-    exec([[if pkill -x hypridle; then notify-send -u low "Bloqueio por inatividade desligado"; else hypridle & notify-send -u low "Bloqueio por inatividade ligado"; fi]]))
+    exec([[if pkill -x hypridle; then notify-send -u low "Bloqueio por inatividade desligado"; else hypridle & notify-send -u low "Bloqueio por inatividade ligado"; fi; pkill -RTMIN+9 waybar]]))
 bind("SUPER + CTRL + N", "Toggle nightlight",
     exec([[pkill -x hyprsunset || hyprsunset -t 4000]]))
 
