@@ -13,6 +13,7 @@ local editor   = terminal .. " -e nvim"
 local files    = "nautilus --new-window"
 
 local exec = hl.dsp.exec_cmd
+local ws   = require("workspaces")
 
 -- helper: bind com descrição (equivalente ao "bindd" do Omarchy)
 local function bind(keys, desc, action, flags)
@@ -111,13 +112,13 @@ end)
 -- Foco com setas
 arrows("SUPER", "Focus", function(d) return hl.dsp.focus({ direction = d }) end)
 
--- Workspaces 1-10 (keycodes 10..19 = teclas 1..0, independente do layout)
+-- Workspaces 1-10 POR MONITOR (ver workspaces.lua)
+-- keycodes 10..19 = teclas 1..0, independente do layout
 for i = 1, 10 do
     local key = "code:" .. (9 + i)
-    bind("SUPER + " .. key,               "Switch to workspace " .. i,           hl.dsp.focus({ workspace = i }))
-    bind("SUPER + SHIFT + " .. key,       "Move window to workspace " .. i,      hl.dsp.window.move({ workspace = i }))
-    bind("SUPER + SHIFT + ALT + " .. key, "Move window silently to workspace " .. i,
-        hl.dsp.window.move({ workspace = i, follow = false }))
+    bind("SUPER + " .. key,               "Switch to workspace " .. i,              ws.focus(i))
+    bind("SUPER + SHIFT + " .. key,       "Move window to workspace " .. i,         ws.move_window(i))
+    bind("SUPER + SHIFT + ALT + " .. key, "Move window silently to workspace " .. i, ws.move_window(i, false))
 end
 
 -- Scratchpad
@@ -125,13 +126,16 @@ bind("SUPER + E",       "Toggle scratchpad",          hl.dsp.workspace.toggle_sp
 bind("SUPER + ALT + E", "Move window to scratchpad",  hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
 
 -- TAB entre workspaces
-bind("SUPER + TAB",         "Next workspace",     hl.dsp.focus({ workspace = "e+1" }))
-bind("SUPER + SHIFT + TAB", "Previous workspace", hl.dsp.focus({ workspace = "e-1" }))
-bind("SUPER + CTRL + TAB",  "Former workspace",   hl.dsp.focus({ workspace = "previous" }))
+bind("SUPER + TAB",         "Next workspace",     hl.dsp.focus({ workspace = "m+1" }))
+bind("SUPER + SHIFT + TAB", "Previous workspace", hl.dsp.focus({ workspace = "m-1" }))
+bind("SUPER + CTRL + TAB",  "Former workspace",   hl.dsp.focus({ workspace = "previous_per_monitor" }))
 
 -- Mover workspace para outro monitor
 local mon = { left = "l", right = "r", up = "u", down = "d" }
 arrows("SUPER + SHIFT + ALT", "Move workspace to monitor", function(d) return hl.dsp.workspace.move({ monitor = mon[d] }) end)
+
+-- Mover janela para outro monitor
+arrows("SUPER + SHIFT + CTRL", "Move window to monitor", function(d) return ws.move_window_to_monitor(mon[d]) end)
 
 -- Trocar janela de lugar
 arrows("SUPER + SHIFT", "Swap window", function(d) return hl.dsp.window.swap({ direction = d }) end)
@@ -157,8 +161,8 @@ bind("SUPER + SHIFT + code:20", "Shrink window up",   hl.dsp.window.resize({ x =
 bind("SUPER + SHIFT + code:21", "Expand window down", hl.dsp.window.resize({ x = 0,    y = 100,  relative = true }), { repeating = true })
 
 -- Mouse
-bind("SUPER + mouse_down", "Scroll active workspace forward",  hl.dsp.focus({ workspace = "e+1" }))
-bind("SUPER + mouse_up",   "Scroll active workspace backward", hl.dsp.focus({ workspace = "e-1" }))
+bind("SUPER + mouse_down", "Scroll active workspace forward",  hl.dsp.focus({ workspace = "m+1" }))
+bind("SUPER + mouse_up",   "Scroll active workspace backward", hl.dsp.focus({ workspace = "m-1" }))
 bind("SUPER + mouse:272",  "Move window",   hl.dsp.window.drag(),   { mouse = true })
 bind("SUPER + mouse:273",  "Resize window", hl.dsp.window.resize(), { mouse = true })
 
