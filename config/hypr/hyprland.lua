@@ -288,11 +288,14 @@ hl.gesture({
     action = "workspace"
 })
 
--- Example per-device config
+-- Config por dispositivo (nomes em `hyprctl devices`)
 -- See https://wiki.hypr.land/configuring/core/devices/ for more
+-- Logitech G403: sem aceleração (movimento 1:1, igual ao Windows com
+-- "precisão do ponteiro" desligada). A velocidade fica pelo DPI do mouse.
 hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
+    name          = "logitech-g403-hero-gaming-mouse",
+    accel_profile = "flat",
+    sensitivity   = 0,
 })
 
 
@@ -305,6 +308,7 @@ require("bindings")
 require("apps")
 require("serpantinum")
 require("theme-borders")   -- bordas seguem o tema do Serpantinum
+require("games")           -- tearing e ajustes para jogos
 
 
 --------------------------------
