@@ -15,21 +15,38 @@
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
--- Monitor secundário (AOC) à esquerda
-hl.monitor({
-    output   = "DP-2",
-    mode     = "preferred",
-    position = "0x0",
-    scale    = 1,
-})
+local MONITORS = {
+    -- Monitor secundário (AOC) à esquerda
+    { output = "DP-2",     mode = "preferred",     position = "0x0",    x = 0,    scale = 1 },
+    -- Monitor principal (Gigabyte) à direita do AOC
+    { output = "HDMI-A-2", mode = "1920x1080@200", position = "1280x0", x = 1280, scale = 1 },
+}
 
--- Monitor principal (Gigabyte) à direita do AOC
-hl.monitor({
-    output   = "HDMI-A-2",
-    mode     = "1920x1080@200",
-    position = "1280x0",
-    scale    = 1,
-})
+local function apply_monitor(m)
+    hl.monitor({ output = m.output, mode = m.mode, position = m.position, scale = m.scale })
+end
+
+for _, m in ipairs(MONITORS) do apply_monitor(m) end
+
+-- O painel "Display" do Serpantinum reaplica os monitores com
+-- position = "auto", o que joga o AOC para a direita. Se a posição
+-- mudar, volta para a definida aqui.
+local function enforce_layout()
+    for _, mon in ipairs(hl.get_monitors()) do
+        for _, m in ipairs(MONITORS) do
+            if mon.name == m.output and mon.x ~= m.x then
+                apply_monitor(m)
+            end
+        end
+    end
+end
+
+hl.on("monitor.layout_changed", function()
+    hl.timer(enforce_layout, { type = "oneshot", timeout = 300 })
+end)
+hl.on("monitor.added", function()
+    hl.timer(enforce_layout, { type = "oneshot", timeout = 300 })
+end)
 
 -- Qualquer outro monitor que for conectado
 hl.monitor({
