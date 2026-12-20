@@ -16,8 +16,8 @@
     },
     "bar": {
         "position": "top",
-        "width": 100,
-        "height": 40,
+        "width": 75,
+        "height": 38,
         "opacity": 100,
         "style": "fill",
         "time": {
@@ -61,14 +61,90 @@
                     "count": 10
                 }
             }
-        }
+        },
+        "menuStyle": "button",
+        "workspacesStyle": "numbers",
+        "mediaStyle": "classic",
+        "trayStyle": "default",
+        "timeStyle": "classic",
+        "weatherStyle": "default",
+        "sysmonStyle": "circle",
+        "kbStyle": "button",
+        "wifiStyle": "button",
+        "btStyle": "button",
+        "volStyle": "button",
+        "micStyle": "button",
+        "batStyle": "classic",
+        "hideEmptyWorkspaces": true,
+        "focusStyle": "prism",
+        "focusAccent": "yellow",
+        "dockAccent": "mauve",
+        "dockEnableScrolling": false,
+        "dockShowRunningIndicators": true,
+        "dockShowRunningApps": true,
+        "dockRunningScope": "auto",
+        "timeShowDate": true,
+        "visBarCount": 16,
+        "visAlignment": "bottom",
+        "sysmonStats": [
+            "cpu",
+            "ram",
+            "temp",
+            "disk"
+        ],
+        "sysmonLineThickness": 1.5
     },
     "theme": {
-        "fontFamily": "Adwaita Mono",
+        "fontFamily": "AdwaitaMono Nerd Font",
         "borderRadius": 10,
-        "activePreset": "Matugen",
-        "matugen": true,
-        "mode": "dark"
+        "activePreset": "Obsidian",
+        "matugen": false,
+        "mode": "dark",
+        "elementOpacity": 100,
+        "blurBackground": false,
+        "blurStyle": "blur",
+        "christmasDecorations": false,
+        "colors": {
+            "base": "#000000",
+            "blue": "#ffffff",
+            "crust": "#000000",
+            "green": "#ffffff",
+            "mantle": "#050505",
+            "maroon": "#808080",
+            "mauve": "#d0d0d0",
+            "overlay0": "#5a5a5a",
+            "overlay1": "#7a7a7a",
+            "overlay2": "#9a9a9a",
+            "peach": "#cccccc",
+            "pink": "#e0e0e0",
+            "red": "#a0a0a0",
+            "sapphire": "#e0e0e0",
+            "subtext0": "#a0a0a0",
+            "subtext1": "#c0c0c0",
+            "surface0": "#1a1a1a",
+            "surface1": "#2a2a2a",
+            "surface2": "#3a3a3a",
+            "teal": "#c0c0c0",
+            "text": "#ffffff",
+            "yellow": "#ffffff"
+        },
+        "apps": [
+            "bat",
+            "btop",
+            "cava",
+            "claude-code",
+            "fastfetch",
+            "firefox",
+            "fuzzel",
+            "fzf",
+            "gtk",
+            "kitty",
+            "neovim",
+            "obsidian",
+            "qt",
+            "vim",
+            "vscode"
+        ]
     },
     "idle": {
         "enabled": true,
@@ -119,7 +195,8 @@
         "dnd": false,
         "position": "top right",
         "sound": true,
-        "soundFile": ""
+        "soundFile": "/usr/share/serpantinum/src/assets/sounds/notifications/Botanica.wav",
+        "defaultStyle": "classic"
     },
     "display": {
         "monitors": {
@@ -143,16 +220,34 @@
         "editing": false,
         "apps": [
             {
-                "name": "Kitty",
-                "comment": "Fast, feature-rich, GPU based terminal",
-                "desktop_id": "kitty",
-                "icon": "kitty"
+                "name": "Steam",
+                "comment": "Aplicativo para jogar e gerenciar jogos no Steam",
+                "desktop_id": "steam",
+                "icon": "steam"
             },
             {
-                "name": "Files",
-                "comment": "Access and organize files",
-                "desktop_id": "ski",
-                "icon": "ski"
+                "name": "Firefox",
+                "comment": "Navegador rápido e privativo",
+                "desktop_id": "firefox",
+                "icon": "firefox"
+            },
+            {
+                "name": "Obsidian",
+                "comment": "Obsidian",
+                "desktop_id": "obsidian",
+                "icon": "obsidian"
+            },
+            {
+                "name": "Discord",
+                "comment": "All-in-one voice and text chat for gamers that's free, secure, and works on both your desktop and phone.",
+                "desktop_id": "discord",
+                "icon": "discord"
+            },
+            {
+                "name": "Spotify (Launcher)",
+                "comment": "",
+                "desktop_id": "spotify-launcher",
+                "icon": "spotify-launcher"
             }
         ],
         "overrideBoundsCorrection": false,
@@ -169,5 +264,15 @@
         "showRunningApps": false,
         "runningScope": "auto"
     },
-    "wallpaperDir": "/home/guib/Imagens/Wallpapers"
+    "wallpaperDir": "/home/guib/Imagens/Wallpapers",
+    "wallpaperPicker": {
+        "style": "grid"
+    },
+    "wallpaperCarousel": {
+        "enabled": false
+    },
+    "launcher": {
+        "position": "top",
+        "appLayout": "list"
+    }
 }
