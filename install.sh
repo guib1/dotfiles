@@ -22,6 +22,11 @@ link() {
     echo "link    $dst -> $src"
 }
 
+# Filtro do git: tira dados privados (IP/cidade/operadora que o Serpantinum
+# grava para o clima) do settings.json antes de cada commit. Ver .gitattributes
+git -C "$DOTFILES" config filter.serp-private.clean "jq --indent 4 'del(.general.location)'"
+git -C "$DOTFILES" config filter.serp-private.smudge cat
+
 # Cada pasta em config/ vira ~/.config/<pasta>
 for dir in "$DOTFILES"/config/*/; do
     name="$(basename "$dir")"

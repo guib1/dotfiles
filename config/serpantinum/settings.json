@@ -6,7 +6,8 @@
         "autoUpdate": true,
         "weatherInterval": 30,
         "weatherUnit": "metric",
-        "dailyPing": false
+        "dailyPing": false,
+        "sfxVolume": 23
     },
     "syspanel": {
         "clipExpandProgress": 0,
