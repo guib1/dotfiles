@@ -61,10 +61,8 @@ hl.monitor({
 ---- MY PROGRAMS ----
 ---------------------
 
--- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+-- Os programas (terminal, navegador, gerenciador de arquivos...) ficam
+-- no topo do bindings.lua, que é onde os atalhos os usam.
 
 
 -------------------

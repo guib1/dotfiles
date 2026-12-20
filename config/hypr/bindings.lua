@@ -15,7 +15,7 @@ local terminal = "kitty"
 local browser  = "firefox"
 local launcher = "fuzzel"
 local editor   = terminal .. " -e nvim"
-local files    = "nautilus --new-window"
+local files    = "ski"   -- gerenciador de arquivos (SUPER + SHIFT + F)
 
 local exec = hl.dsp.exec_cmd
 local ws   = require("workspaces")
