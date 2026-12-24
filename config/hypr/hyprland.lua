@@ -19,7 +19,7 @@ local MONITORS = {
     -- Monitor secundário (AOC) à esquerda
     { output = "DP-2",     mode = "preferred",     position = "0x0",    x = 0,    scale = 1 },
     -- Monitor principal (Gigabyte) à direita do AOC
-    { output = "HDMI-A-2", mode = "1920x1080@200", position = "1280x0", x = 1280, scale = 1 },
+    { output = "HDMI-A-2", mode = "1920x1080@200", position = "1280x0", x = 1280, scale = 1, hz = 200 },
 }
 
 local function apply_monitor(m)
@@ -29,17 +29,26 @@ end
 for _, m in ipairs(MONITORS) do apply_monitor(m) end
 
 -- O painel "Display" do Serpantinum reaplica os monitores com
--- position = "auto", o que joga o AOC para a direita. Se a posição
--- mudar, volta para a definida aqui.
+-- position = "auto", o que joga o AOC para a direita. E no boot a
+-- NVIDIA às vezes dá timeout de page-flip e o Gigabyte sobe em 60 Hz.
+-- Se a posição ou a taxa mudarem, volta para o definido aqui.
 local function enforce_layout()
     for _, mon in ipairs(hl.get_monitors()) do
         for _, m in ipairs(MONITORS) do
-            if mon.name == m.output and mon.x ~= m.x then
-                apply_monitor(m)
+            if mon.name == m.output then
+                local wrong_hz = m.hz and math.abs((mon.refresh_rate or 0) - m.hz) > 1
+                if mon.x ~= m.x or wrong_hz then
+                    apply_monitor(m)
+                end
             end
         end
     end
 end
+
+-- Confere alguns segundos depois do boot, quando a GPU já estabilizou
+hl.on("hyprland.start", function()
+    hl.timer(enforce_layout, { type = "oneshot", timeout = 3000 })
+end)
 
 hl.on("monitor.layout_changed", function()
     hl.timer(enforce_layout, { type = "oneshot", timeout = 300 })

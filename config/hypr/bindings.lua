@@ -267,6 +267,9 @@ bind("PRINT", "Screenshot", exec(
 bind("SHIFT + PRINT", "Screenshot (full screen)", exec(
     [[d=]] .. shotDir .. [[; mkdir -p "$d"; f="$d/screenshot-$(date +%F_%H-%M-%S).png"; ]] ..
     [[grim "$f" && wl-copy < "$f" && notify-send -u low "Screenshot salvo e copiado" "$f"]]))
+bind("SUPER + MENU", "Screenshot", exec(
+    [[d=]] .. shotDir .. [[; mkdir -p "$d"; f="$d/screenshot-$(date +%F_%H-%M-%S).png"; ]] ..
+    [[grim -g "$(slurp)" "$f" && wl-copy < "$f" && notify-send -u low "Screenshot salvo e copiado" "$f"]]))
 bind("SUPER + PRINT", "Color picker", exec("pkill hyprpicker || hyprpicker -a"))
 
 -- Informações sem waybar
